@@ -1,0 +1,16 @@
+{
+"version": "1.0",
+"mode": "dry-run",
+"market_data": { "mode": "websocket", "stream": "ticker", "heartbeat_secs": 20, "reconnect_backoff_secs": 5 },
+"pairs": [
+        {
+        "symbol": "XBTMYR",
+        "enabled": true,
+        "thresholds": { "down_pct_buy": 0.8, "up_pct_sell": 0.8 },
+        "anchor": { "source": "last_seen", "reset_on_fill": true },
+        "sizing": { "buy_cash_ratio": 1.0, "sell_asset_ratio": 1.0, "min_buy_myr": 30.0, "min_sell_qty": "0.00005" },
+        "execution": { "post_only": true, "bid_offset_bps": 1, "ask_offset_bps": 1, "cancel_after_secs": 45, "reprice": true },
+        "caps": { "per_order_myr": 9999999.0, "per_day_myr": 9999999.0 }
+        }
+    ]   
+}
